@@ -1,98 +1,117 @@
-🧠 Data Analysis Projects using SQL
+# 🛒 E-Commerce Sales & Inventory Analysis Using SQL
 
-📘 Overview
+![SQL](https://img.shields.io/badge/SQL-MySQL-blue?logo=mysql&logoColor=white)
+![Data Analysis](https://img.shields.io/badge/Domain-Data%20Analytics-orange)
+![EDA](https://img.shields.io/badge/Analysis-EDA-green)
+![Status](https://img.shields.io/badge/Project-Completed-success)
 
-This repository contains two SQL-based data analysis projects:
+## 📌 Project Overview
 
-1. A Mini Project focusing on business insights from an e-commerce dataset.
+This repository contains two SQL-based data analysis projects focused on understanding e-commerce product pricing, discount strategies, inventory availability, and product-level trends.
 
+The projects demonstrate how SQL can be used to clean, transform, explore, and analyze structured datasets to generate meaningful business insights.
 
-2. An EDA Project (Exploratory Data Analysis) performed completely in SQL, aimed at discovering hidden patterns and relationships in the data.
+### 🎯 Project Objectives
 
-
-
-Both projects demonstrate my ability to use SQL for data exploration, analysis, and insight generation.
-
+- Analyze product pricing across different categories.
+- Understand discount patterns and pricing strategies.
+- Identify products and categories with higher discounts.
+- Examine stock availability and inventory distribution.
+- Perform Exploratory Data Analysis (EDA) using SQL.
+- Identify pricing trends, variations, and potential inventory issues.
 
 ---
 
-🧩 Project 1 — SQL Mini Project: E-Commerce Business Insights
+## 📂 Projects Included
 
-🎯 Objective
+### 1. E-Commerce SQL Mini Project
 
-To analyze e-commerce product data using SQL and extract insights about pricing, discounts, and stock management.
+**Objective:** Analyze e-commerce product information to understand pricing strategies, discount patterns, and inventory availability.
 
-🗂 Dataset Details
+**Key Analysis Areas:**
 
-Column	Description
+- Category-wise average product price.
+- Comparison of original and discounted prices.
+- Identification of high-discount categories.
+- Product classification based on price ranges.
+- Stock and quantity availability analysis.
+- Identification of potential inventory management issues.
 
-category	Product category
-productName	Name of the product
-price	Original price
-discountedSellingPrice	Discounted price
-quantity	Quantity available
-stock	Stock availability
-weight	Product weight in grams
+**SQL Concepts Used:**
 
+- SELECT and WHERE
+- GROUP BY and ORDER BY
+- Aggregate Functions
+- CASE Statements
+- ROUND()
+- Subqueries
 
-⚙ Key SQL Analyses
+### 2. Exploratory Data Analysis (EDA) Using SQL
 
-Average and discounted price comparison by category
+**Objective:** Perform structured exploratory data analysis to understand dataset characteristics, identify variations, and discover patterns.
 
-Identifying categories with high discounts
+**EDA Activities:**
 
-Product classification based on price ranges
+1. Data Exploration – Understanding dataset structure and columns.
+2. Data Cleaning – Identifying missing and inconsistent values.
+3. Descriptive Statistics – Calculating averages, minimums, maximums, and counts.
+4. Category Analysis – Comparing product categories.
+5. Price Distribution – Examining price ranges and variations.
+6. Outlier Analysis – Identifying unusually high or low product prices.
 
-Stock and quantity analysis
+**SQL Functions Used:**
 
+- COUNT()
+- SUM()
+- AVG()
+- MIN()
+- MAX()
+- ROUND()
+- STD()
+- GROUP BY
+- Subqueries
 
-🧠 Example Query
+---
 
-SELECT 
+## 🗃️ Dataset Description
+
+The dataset contains e-commerce product and inventory information.
+
+| Column | Description |
+|---|---|
+| category | Product category |
+| productName | Product name |
+| price | Original product price |
+| discountedSellingPrice | Discounted selling price |
+| quantity | Available product quantity |
+| stock | Stock availability |
+| weight | Product weight in grams |
+
+---
+
+## 💻 Sample SQL Analysis
+
+### 1. Category-wise Price and Discount Analysis
+
+```sql
+SELECT
     category,
-    ROUND(AVG(discountedSellingPrice), 2) AS avg_discounted_price,
-    ROUND(AVG(price), 2) AS avg_price,
-    ROUND(AVG(discountedSellingPrice) / AVG(price) * 100, 2) AS discount_percent
+    ROUND(AVG(price), 2) AS avg_original_price,
+    ROUND(AVG(discountedSellingPrice), 2)
+        AS avg_discounted_price,
+    ROUND(
+        (1 - AVG(discountedSellingPrice) /
+        NULLIF(AVG(price), 0)) * 100, 2
+    ) AS discount_percentage
 FROM categories
 GROUP BY category
-ORDER BY discount_percent ASC;
+ORDER BY discount_percentage DESC;
+```
 
-💡 Insights
+### 2. Product Category Analysis
 
-Categories with >30% discount tend to sell faster.
-
-Medium-priced products (₹500–₹2000) dominate sales.
-
-Understocked categories indicate areas for restocking and inventory improvement.
-
-
-
----
-
-🧮 Project 2 — SQL EDA Project: Exploratory Data Analysis using SQL
-
-🎯 Objective
-
-To perform Exploratory Data Analysis (EDA) directly through SQL queries — identifying trends, outliers, and statistical summaries without external tools.
-
-🔍 EDA Steps Implemented in SQL
-
-1. Data Cleaning: Handling missing or inconsistent values.
-
-
-2. Descriptive Statistics: Using AVG(), MAX(), MIN(), and COUNT() to understand dataset structure.
-
-
-3. Categorical Analysis: Grouping data by categories and ranges.
-
-
-4. Outlier & Trend Detection: Using conditions and subqueries.
-
-
-
-🧠 Example Query
-
-SELECT 
+```sql
+SELECT
     category,
     COUNT(*) AS total_products,
     ROUND(AVG(price), 2) AS avg_price,
@@ -100,51 +119,72 @@ SELECT
 FROM categories
 GROUP BY category
 ORDER BY avg_price DESC;
-
-💡 Key Findings
-
-High-priced categories have greater price variability.
-
-Some categories consistently maintain stable pricing, showing low volatility.
-
-SQL-based EDA provided fast and interpretable data summaries without Python or BI tools.
-
-
+```
 
 ---
 
-🧠 Skills Demonstrated
+## 📊 Key Business Insights
 
-Advanced SQL Querying
+The analysis focuses on identifying:
 
-Data Cleaning and Transformation
+- Categories offering higher average discounts.
+- Differences between original and discounted prices.
+- Product categories with significant price variations.
+- Categories with potential inventory shortages.
+- Product pricing patterns across different categories.
 
-Statistical & Business Analysis
-
-EDA using SQL Functions
-
-Problem Solving with Real-World Data
-
-
+These insights can help businesses evaluate pricing strategies, monitor inventory availability, and identify areas for further investigation.
 
 ---
 
-🛠 Tools Used
+## 🛠️ Tools & Technologies
 
-Language: SQL
-
-Environment: MySQL 
-
-Dataset: E-Commerce Product Dataset
-
-Category: Data Analytics & Business Intelligence
-
-
+| Tool | Purpose |
+|---|---|
+| MySQL | Data querying and analysis |
+| SQL | Data cleaning, transformation and EDA |
+| Excel | Supporting analysis and reporting |
+| GitHub | Project documentation and version control |
 
 ---
 
-👤 Author
+## 📁 Repository Structure
 
-Pathan Afridh Khan
-📅 October 2025
-📂 SQL Mini Project & SQL EDA Project
+```text
+E-Commerce-Sales-Inventory-Analysis-Using-SQL/
+│
+├── Dataset/
+│
+├── EDA-Report File/
+│
+├── Project-Report-File/
+│
+└── README.md
+```
+
+---
+
+## 💡 Skills Demonstrated
+
+- SQL Querying and Data Analysis
+- Exploratory Data Analysis (EDA)
+- Data Cleaning and Transformation
+- Aggregate Functions and Subqueries
+- Product Pricing Analysis
+- Inventory Analysis
+- Business Insight Generation
+- Analytical Problem Solving
+
+---
+
+## 👨‍💻 Author
+
+**Afridh Khan Pathan**
+
+Aspiring Data Analyst | Python | SQL | Power BI | Excel
+
+🔗 GitHub: https://github.com/Afridh9014
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository and share your feedback!
